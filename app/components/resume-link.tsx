@@ -9,9 +9,9 @@ export function ResumeLink() {
   const [status, setStatus] = useState<"ready" | "loading" | "error">("ready");
 
   async function download(event: MouseEvent<HTMLAnchorElement>) {
-    if (window.location.protocol !== "http:" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-    // Download the original bytes locally even when a download manager intercepts HTTP PDF responses.
+    // Create the download from the original bytes so download managers cannot intercept a PDF network request.
     event.preventDefault();
     if (status === "loading") return;
     setStatus("loading");
